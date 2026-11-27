@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SkillConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .home-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 42px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(37,99,235,0.10);
+        }
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            background: #dbeafe;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        form input {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 12px;
+            margin: 8px 0;
+            padding-left: 18px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 23px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .register-text a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .login-box {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="logo">SkillConnect.</a>
+        <a href="/" class="home-link">← Back to Home</a>
+    </nav>
+
+    <div class="main-container">
+
+        <div class="login-box">
+
+            <div class="login-icon">👤</div>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Login to discover your internship opportunities.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="login-btn">
+                    Login →
+                </button>
+            </form>
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="/register/">Create an account</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 SkillConnect. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

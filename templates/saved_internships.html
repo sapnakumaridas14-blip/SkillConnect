@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Saved Internships | SkillConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7ff;
+            color: #26324b;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: #3158d5;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #46516b;
+            margin-left: 22px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #3158d5;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            color: #263b70;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #77819a;
+            font-size: 14px;
+        }
+
+        .internship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .internship-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #edf0fa;
+            transition: 0.3s;
+        }
+
+        .internship-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(49,88,213,0.10);
+        }
+
+        .internship-card h2 {
+            font-size: 19px;
+            color: #3158d5;
+            margin-bottom: 6px;
+        }
+
+        .company {
+            font-size: 14px;
+            font-weight: 600;
+            color: #59647d;
+            margin-bottom: 18px;
+        }
+
+        .details {
+            font-size: 13px;
+            line-height: 2;
+            color: #68738c;
+        }
+
+        .details strong {
+            color: #35415c;
+        }
+
+        .description {
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #68738c;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .apply-btn, .remove-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .apply-btn {
+            background: #3158d5;
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background: #2445b5;
+        }
+
+        .remove-btn {
+            background: #fff0f0;
+            color: #d64545;
+        }
+
+        .remove-btn:hover {
+            background: #d64545;
+            color: white;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 55px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .empty-box h2 {
+            color: #3158d5;
+            margin-bottom: 10px;
+        }
+
+        .empty-box p {
+            color: #77819a;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: #3158d5;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                margin: 0;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SkillConnect.</div>
+
+    <div class="nav-links">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/profile/">My Profile</a>
+        <a href="/internships/">Internships</a>
+        <a href="/recommendations/">Recommendations</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>♥ My Saved Internships</h1>
+        <p>Keep track of the internship opportunities you are interested in.</p>
+    </div>
+
+    {% if saved_items %}
+
+        <div class="internship-grid">
+
+            {% for item in saved_items %}
+
+                {% with internship=item.internship %}
+
+                    <div class="internship-card">
+
+                        <h2>{{ internship.title }}</h2>
+
+                        <div class="company">
+                            {{ internship.company }}
+                        </div>
+
+                        <div class="details">
+                            <p><strong>Domain:</strong> {{ internship.domain }}</p>
+                            <p><strong>Location:</strong> {{ internship.location }}</p>
+                            <p><strong>Work Mode:</strong> {{ internship.work_mode }}</p>
+                            <p><strong>Duration:</strong> {{ internship.duration }}</p>
+                            <p><strong>Stipend:</strong> {{ internship.stipend }}</p>
+                            <p><strong>Required Skills:</strong> {{ internship.required_skills }}</p>
+                            <p><strong>Eligibility:</strong> {{ internship.eligibility }}</p>
+                        </div>
+
+                        <div class="description">
+                            {{ internship.description|truncatewords:30 }}
+                        </div>
+
+                        <div class="buttons">
+
+                            {% if internship.application_link %}
+                                <a href="{{ internship.application_link }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="apply-btn">
+                                    Apply Now →
+                                </a>
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{% url 'toggle_saved_internship' internship.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit" class="remove-btn">
+                                    ♥ Remove
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endwith %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-box">
+            <h2>No Saved Internships Yet!</h2>
+
+            <p>
+                You haven't bookmarked any internships.
+                Explore available opportunities and save the ones you like.
+            </p>
+
+            <a href="/internships/" class="explore-btn">
+                Explore Internships
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

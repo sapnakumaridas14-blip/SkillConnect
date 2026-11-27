@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillConnect | Internship Recommendation System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8faff;
+            color: #172554;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-links .register-btn {
+            background: #2563eb;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn, .secondary-btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .secondary-btn:hover {
+            background: #dbeafe;
+        }
+
+        /* Hero Illustration Card */
+        .hero-card {
+            width: 390px;
+            min-height: 320px;
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(37,99,235,0.12);
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 75px;
+            margin-bottom: 15px;
+        }
+
+        .hero-card h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .match {
+            background: #eff6ff;
+            padding: 14px;
+            border-radius: 12px;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* Features */
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: #64748b;
+            margin-bottom: 45px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(37,99,235,0.10);
+        }
+
+        .feature-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* How it works */
+        .how {
+            background: #eff6ff;
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-weight: 700;
+        }
+
+        .step h3 {
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .feature-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            .feature-container,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Campus+</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how">How It Works</a>
+            <a href="/internships/">Internships</a>
+            <a href="/login/">Login</a>
+            <a href="/register/" class="register-btn">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <div class="tag">YOUR CAREER JOURNEY STARTS HERE</div>
+
+            <h1>
+                Discover Internships
+                That <span>Match Your Skills</span>
+            </h1>
+
+            <p>
+                Find the right internship opportunities based on your
+                skills, interests, qualifications and career goals.
+                Analyze your resume, discover your strengths and take
+                the next step towards your dream career.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register/" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="/internships/" class="secondary-btn">
+                    Explore Internships
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-icon">🎓</div>
+
+            <h2>Your Skills. Your Opportunities.</h2>
+
+            <p>
+                Discover opportunities that align with your
+                knowledge and career interests.
+            </p>
+
+            <div class="match">
+                ✨ Smart Internship Matching
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <h2 class="section-title">What We Offer</h2>
+
+        <p class="section-desc">
+            Everything you need to move closer to your career goals.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Recommendations</h3>
+                <p>
+                    Discover internships based on your skills,
+                    interests and qualifications.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Resume Analysis</h3>
+                <p>
+                    Upload your resume and identify important
+                    information about your profile.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>
+                    Understand missing skills and identify
+                    areas where you can improve.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Career Development</h3>
+                <p>
+                    Discover learning opportunities and prepare
+                    yourself for industry requirements.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how" id="how">
+
+        <h2 class="section-title">How It Works</h2>
+
+        <p class="section-desc">
+            Start your internship journey in three simple steps.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Your Profile</h3>
+                <p>
+                    Register and add your academic details,
+                    skills and career interests.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Upload Your Resume</h3>
+                <p>
+                    Upload your resume to help the system
+                    understand your skills and qualifications.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Recommendations</h3>
+                <p>
+                    Explore suitable internships and understand
+                    your skill matches.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SkillConnect. All Rights Reserved.</p>
+        <p>Connecting Students with Opportunities.</p>
+    </footer>
+
+</body>
+</html>

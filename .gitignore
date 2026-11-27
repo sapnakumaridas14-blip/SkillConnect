@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Django database
+db.sqlite3
+db.sqlite3-journal
+
+# Uploaded files and resumes
+media/
+resumes/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Collected static files
+staticfiles/
+
+# IDE files
+.vscode/
