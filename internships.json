@@ -1,0 +1,53 @@
+[
+{
+  "model": "internships.internship",
+  "pk": 1,
+  "fields": {
+    "company": "TCS",
+    "title": "Python Developer Intern",
+    "description": "Work on Python-based web applications and backend development.",
+    "required_skills": "Python, Django, HTML, CSS, MySQL",
+    "domain": "Web Development",
+    "location": "Bangalore",
+    "work_mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend": "₹15,000/month",
+    "eligibility": "Students with basic Python and web development knowledge.",
+    "application_link": "https://www.tcs.com/"
+  }
+},
+{
+  "model": "internships.internship",
+  "pk": 2,
+  "fields": {
+    "company": "Infosys",
+    "title": "Data Science Intern",
+    "description": "Work on data analysis and machine learning projects.",
+    "required_skills": "Python, Pandas, NumPy, Machine Learning, SQL",
+    "domain": "Data Science",
+    "location": "Pune",
+    "work_mode": "On-site",
+    "duration": "6 Months",
+    "stipend": "₹20,000/month",
+    "eligibility": "Students interested in data science and machine learning.",
+    "application_link": "https://www.infosys.com/"
+  }
+},
+{
+  "model": "internships.internship",
+  "pk": 3,
+  "fields": {
+    "company": "Tech Solutions",
+    "title": "AI/ML Intern",
+    "description": "Develop machine learning models and AI applications.",
+    "required_skills": "Python, Machine Learning, NumPy, Pandas, AI",
+    "domain": "Artificial Intelligence",
+    "location": "Hyderbad",
+    "work_mode": "Remote",
+    "duration": "3 Months",
+    "stipend": "₹18,000/month",
+    "eligibility": "Students with Python and basic machine learning knowledge.",
+    "application_link": "https://www.techsolutionsinc.com/"
+  }
+}
+]
