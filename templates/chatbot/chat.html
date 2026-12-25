@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillConnect AI Assistant</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f6fc;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        .chat-container {
+            max-width: 850px;
+            height: 90vh;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(120deg, #3158d5, #7957d5);
+            color: white;
+            padding: 22px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h2 { font-size: 20px; }
+        .chat-header p { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+        .back-link { color: white; text-decoration: none; font-size: 13px; }
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 13px 17px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .bot-message {
+            background: #edf1ff;
+            color: #26365c;
+            border-bottom-left-radius: 3px;
+        }
+
+        .user-message {
+            background: #3158d5;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 3px;
+        }
+
+        .chat-input-area {
+            padding: 15px 18px;
+            border-top: 1px solid #edf0f7;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #dce1ee;
+            border-radius: 25px;
+            padding: 13px 18px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .chat-input-area input:focus { border-color: #3158d5; }
+
+        .send-button {
+            background: #3158d5;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 23px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .send-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .voice-area {
+            padding: 12px 18px;
+            border-top: 1px solid #edf0f7;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .voice-area button,
+        .voice-area select {
+            border: none;
+            border-radius: 20px;
+            padding: 9px 14px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .voice-area select {
+            background: #f0f2fa;
+            color: #26365c;
+            border: 1px solid #dce1ee;
+        }
+
+        .voice-button {
+            background: #3158d5;
+            color: white;
+        }
+
+        .stop-button {
+            background: #ffe9e9;
+            color: #c62828;
+        }
+
+        .voice-status {
+            color: #66718d;
+            font-size: 11px;
+            width: 100%;
+        }
+
+        .typing {
+            color: #7c86a0;
+            font-style: italic;
+        }
+
+        @media(max-width: 600px) {
+            body { padding: 10px; }
+            .chat-container { height: 95vh; }
+            .message { max-width: 90%; }
+            .chat-header { padding: 18px; }
+            .chat-input-area { padding: 12px; }
+            .send-button { padding: 12px 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <div>
+            <h2>🤖 SkillConnect AI</h2>
+            <p>Online | Your Career Assistant</p>
+        </div>
+        <a href="/dashboard/" class="back-link">← Dashboard</a>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+            Hello {{ user.username }}! 👋
+
+            Welcome to SkillConnect AI Assistant!
+
+            I can help you with:
+            • Internship recommendations
+            • Resume improvement
+            • Skill development
+            • Career guidance
+            • Interview preparation
+
+            How can I help you today?
+        </div>
+    </div>
+
+    <!-- Voice controls -->
+    <div class="voice-area">
+
+        <select id="languageSelect" aria-label="Select voice language">
+            <option value="en-IN">English (India)</option>
+            <option value="en-US">English (US)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="kn-IN">Kannada</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="te-IN">Telugu</option>
+            <option value="ml-IN">Malayalam</option>
+            <option value="mr-IN">Marathi</option>
+            <option value="bn-IN">Bengali</option>
+            <option value="gu-IN">Gujarati</option>
+            <option value="pa-IN">Punjabi</option>
+            <option value="ur-IN">Urdu</option>
+        </select>
+
+        <button class="voice-button" id="speakButton" onclick="startListening()">
+            🎤 Speak
+        </button>
+
+        <button class="voice-button" onclick="readLastReply()">
+            🔊 Read Reply
+        </button>
+
+        <button class="stop-button" onclick="stopSpeaking()">
+            ⏹ Stop
+        </button>
+
+        <div class="voice-status" id="voiceStatus">
+            Select a language and press Speak.
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ask me anything about your career..."
+            autocomplete="off"
+        >
+
+        <button class="send-button" id="sendButton" onclick="sendMessage()">
+            Send
+        </button>
+    </div>
+
+</div>
+
+<script>
+    const input = document.getElementById("userInput");
+    const chatMessages = document.getElementById("chatMessages");
+    const sendButton = document.getElementById("sendButton");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const languageSelect = document.getElementById("languageSelect");
+    const speakButton = document.getElementById("speakButton");
+
+    let lastBotReply = "";
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    let recognition = null;
+    let isListening = false;
+
+    function addMessage(message, className) {
+        const div = document.createElement("div");
+        div.className = "message " + className;
+        div.textContent = message;
+
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        return div;
+    }
+
+    async function sendMessage() {
+        const message = input.value.trim();
+
+        if (!message || sendButton.disabled) return;
+
+        addMessage(message, "user-message");
+
+        input.value = "";
+        sendButton.disabled = true;
+
+        const typing = addMessage(
+            "SkillConnect AI is thinking...", "bot-message typing"
+        );
+
+        try {
+            const formData = new FormData();
+            formData.append("message", message);
+
+            const response = await fetch("{% url 'chatbot_api' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            typing.remove();
+
+            const reply = data.reply || "Something went wrong.";
+            addMessage(reply, "bot-message");
+
+            if (data.success) {
+                lastBotReply = reply;
+            }
+
+        } catch (error) {
+            typing.remove();
+            addMessage(
+                "Unable to connect to the AI assistant. Please try again.",
+                "bot-message"
+            );
+        }
+
+        sendButton.disabled = false;
+        input.focus();
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+
+                if (cookie.startsWith(name + "=")) {
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+                    break;
+                }
+            }
+        }
+
+        return cookieValue;
+    }
+
+    // VOICE INPUT
+    function startListening() {
+
+        if (!SpeechRecognition) {
+            voiceStatus.textContent =
+                "Voice recognition is not supported. Try Chrome or Edge.";
+            return;
+        }
+
+        if (isListening) {
+            recognition.stop();
+            return;
+        }
+
+        recognition = new SpeechRecognition();
+
+        recognition.lang = languageSelect.value;
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = function() {
+            isListening = true;
+            speakButton.textContent = "🎤 Listening...";
+            voiceStatus.textContent = "Listening... Please speak now.";
+        };
+
+        recognition.onresult = function(event) {
+            const spokenText = event.results[0][0].transcript;
+
+            input.value = spokenText;
+            voiceStatus.textContent = "Your voice was converted to text.";
+
+            sendMessage();
+        };
+
+        recognition.onerror = function(event) {
+            voiceStatus.textContent = "Voice error: " + event.error;
+        };
+
+        recognition.onend = function() {
+            isListening = false;
+            speakButton.textContent = "🎤 Speak";
+        };
+
+        recognition.start();
+    }
+
+    // READ AI REPLY
+    function readLastReply() {
+
+        if (!lastBotReply) {
+            voiceStatus.textContent = "There is no AI reply to read yet.";
+            return;
+        }
+
+        if (!("speechSynthesis" in window)) {
+            voiceStatus.textContent = "Voice playback is not supported.";
+            return;
+        }
+
+        speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(lastBotReply);
+        speech.lang = languageSelect.value;
+        speech.rate = 0.95;
+        speech.pitch = 1;
+
+        speech.onstart = function() {
+            voiceStatus.textContent = "Reading AI reply...";
+        };
+
+        speech.onend = function() {
+            voiceStatus.textContent = "Finished reading.";
+        };
+
+        speech.onerror = function() {
+            voiceStatus.textContent = "Unable to play voice.";
+        };
+
+        speechSynthesis.speak(speech);
+    }
+
+    // STOP VOICE
+    function stopSpeaking() {
+        if ("speechSynthesis" in window) {
+            speechSynthesis.cancel();
+        }
+
+        if (recognition && isListening) {
+            recognition.stop();
+        }
+
+        voiceStatus.textContent = "Voice stopped.";
+    }
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

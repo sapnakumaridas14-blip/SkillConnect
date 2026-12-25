@@ -37,6 +37,9 @@ urlpatterns = [
 
     # Recommendations
     path('recommendations/', recommendations, name='recommendations'),
+
+    # AI Chatbot
+    path('chatbot/', include('chatbot.urls')),
 ]
 
 

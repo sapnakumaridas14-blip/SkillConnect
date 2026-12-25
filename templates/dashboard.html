@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -208,6 +209,32 @@
             line-height: 1.7;
         }
 
+        /* Floating AI Chatbot Button */
+        .chatbot-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3158d5, #7957d5);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(49, 88, 213, 0.35);
+            cursor: pointer;
+            z-index: 9999;
+            transition: 0.3s ease;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 22px rgba(49, 88, 213, 0.45);
+        }
+
         @media (max-width: 800px) {
             .layout {
                 flex-direction: column;
@@ -249,6 +276,13 @@
 
             .welcome {
                 padding: 25px;
+            }
+
+            .chatbot-button {
+                width: 55px;
+                height: 55px;
+                bottom: 18px;
+                right: 18px;
             }
         }
     </style>
@@ -347,6 +381,11 @@
 
 </div>
 
+<!-- Floating AI Chatbot Icon -->
+<a href="/chatbot/" class="chatbot-button" title="Chat with AI"
+   aria-label="Open AI chatbot">
+    💬
+</a>
+
 </body>
 </html>
-```
