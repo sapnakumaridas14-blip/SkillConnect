@@ -3,3 +3,4 @@ gunicorn
 whitenoise
 pdfplumber
 python-docx
+groq
