@@ -21,6 +21,85 @@
             color: #172554;
         }
 
+        /* College Header */
+        .college-header {
+            text-align: center;
+            padding: 25px 15px;
+            background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .college-header h2 {
+            color: #172554;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .department {
+            color: #2563eb;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .college-header h3 {
+            color: #172554;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* Team Members */
+        .team-members {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .member {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            min-width: 190px;
+            box-shadow: 0 5px 18px rgba(37, 99, 235, 0.08);
+            border-top: 3px solid #2563eb;
+            transition: 0.3s;
+        }
+
+        .member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.13);
+        }
+
+        .member strong {
+            display: block;
+            color: #172554;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .member span {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Guide */
+        .guide-label {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .guide-name {
+            color: #2563eb;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
         /* Navigation */
         nav {
             display: flex;
@@ -34,7 +113,15 @@
         .logo {
             font-size: 23px;
             font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo .skill {
             color: #2563eb;
+        }
+
+        .logo .connect {
+            color: #111827;
         }
 
         .nav-links {
@@ -225,7 +312,7 @@
             line-height: 1.7;
         }
 
-        /* How it works */
+        /* How It Works */
         .how {
             background: #eff6ff;
             padding: 75px 8%;
@@ -275,6 +362,7 @@
             text-align: center;
             padding: 28px 15px;
             font-size: 13px;
+            line-height: 2;
         }
 
         /* Responsive */
@@ -294,6 +382,18 @@
         }
 
         @media (max-width: 600px) {
+            .college-header h2 {
+                font-size: 19px;
+            }
+
+            .department {
+                font-size: 14px;
+            }
+
+            .member {
+                width: 100%;
+            }
+
             nav {
                 flex-direction: column;
                 gap: 18px;
@@ -327,9 +427,51 @@
 
 <body>
 
+    <!-- College Header -->
+    <section class="college-header">
+
+        <h2>Guru Nanak Dev Engineering College, Bidar</h2>
+
+        <p class="department">
+            Department of Computer Science and Engineering
+        </p>
+
+        <h3>TEAM MEMBERS</h3>
+
+        <div class="team-members">
+
+            <div class="member">
+                <strong>Sapna Kumari</strong>
+                <span>3GN24CS127</span>
+            </div>
+
+            <div class="member">
+                <strong>Sanjana</strong>
+                <span>3GN24CS124</span>
+            </div>
+
+            <div class="member">
+                <strong>Vachanashreya</strong>
+                <span>3GN24CS167</span>
+            </div>
+
+            <div class="member">
+                <strong>Sanjana Reddy</strong>
+                <span>3GN24CS123</span>
+            </div>
+
+        </div>
+
+        <p class="guide-label">PROJECT GUIDED BY</p>
+        <p class="guide-name">Prof. Reeba Rani</p>
+
+    </section>
+
     <!-- Navigation -->
     <nav>
-        <div class="logo">SkillConnect</div>
+        <a href="/" class="logo">
+            <span class="skill">Skill</span><span class="connect">Connect</span>
+        </a>
 
         <div class="nav-links">
             <a href="/">Home</a>
@@ -345,6 +487,7 @@
     <section class="hero">
 
         <div class="hero-content">
+
             <div class="tag">YOUR CAREER JOURNEY STARTS HERE</div>
 
             <h1>
@@ -368,9 +511,11 @@
                     Explore Internships
                 </a>
             </div>
+
         </div>
 
         <div class="hero-card">
+
             <div class="hero-icon">🎓</div>
 
             <h2>Your Skills. Your Opportunities.</h2>
@@ -383,6 +528,7 @@
             <div class="match">
                 ✨ Smart Internship Matching
             </div>
+
         </div>
 
     </section>
@@ -435,6 +581,7 @@
             </div>
 
         </div>
+
     </section>
 
     <!-- How It Works -->
@@ -476,6 +623,7 @@
             </div>
 
         </div>
+
     </section>
 
     <!-- Footer -->
