@@ -32,12 +32,7 @@ def chatbot_api(request):
         }, status=500)
 
     try:
-        client = Groq(
-    api_key=api_key,
-    base_url="https://api.groq.com/openai/v1",
-    timeout=60,
-    max_retries=0
-)
+        client = Groq(api_key=api_key)
 
         response = client.chat.completions.create(
             model='openai/gpt-oss-120b',
