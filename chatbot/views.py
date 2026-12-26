@@ -23,8 +23,7 @@ def chatbot_api(request):
             'reply': 'Please enter a message.'
         }, status=400)
 
-    api_key = os.getenv('GROQ_API_KEY')
-
+    api_key = os.getenv('GROQ_API_KEY', '').strip()
     if not api_key:
         return JsonResponse({
             'success': False,
