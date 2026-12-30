@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,36 +18,37 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #080D1C;
+            background: #f4f8ff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            color: #ffffff;
+            color: #1e293b;
         }
 
         /* Navigation */
         nav {
-            background: #101A35;
-            padding: 20px 8%;
+            background: #ffffff;
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #26365C;
+            border-bottom: 1px solid #dbeafe;
+            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.05);
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3978FF;
+            color: #2563eb;
             text-decoration: none;
         }
 
         .logo span {
-            color: #ffffff;
+            color: #173b75;
         }
 
         .home-link {
-            color: #8FB0FF;
+            color: #2563eb;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
@@ -54,7 +56,7 @@
         }
 
         .home-link:hover {
-            color: #B28AFF;
+            color: #173b75;
         }
 
         /* Main container */
@@ -70,18 +72,18 @@
         .login-box {
             width: 100%;
             max-width: 440px;
-            background: #111D3A;
+            background: #ffffff;
             padding: 42px;
             border-radius: 20px;
-            border: 1px solid #263B68;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.09);
         }
 
         .login-icon {
             width: 65px;
             height: 65px;
-            background: #1B326D;
-            border: 1px solid #344F8A;
+            background: #eaf2ff;
+            border: 1px solid #dbeafe;
             border-radius: 18px;
             display: flex;
             justify-content: center;
@@ -92,22 +94,24 @@
 
         h1 {
             text-align: center;
-            color: #ffffff;
+            color: #173b75;
             font-size: 27px;
             margin-bottom: 8px;
+            font-weight: 800;
         }
 
         .subtitle {
             text-align: center;
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 13px;
             margin-bottom: 28px;
+            line-height: 1.7;
         }
 
         /* Django form */
         form p {
             margin-bottom: 18px;
-            color: #DCE5FA;
+            color: #334155;
             font-size: 13px;
             font-weight: 600;
         }
@@ -117,28 +121,29 @@
             width: 100%;
             padding: 13px 15px;
             margin-top: 8px;
-            border: 1px solid #34466E;
+            border: 1px solid #cbdcf5;
             border-radius: 9px;
             outline: none;
             font-family: inherit;
             font-size: 14px;
-            color: #ffffff;
-            background: #17264B;
+            color: #334155;
+            background: #f8fbff;
             transition: 0.3s;
         }
 
         form input::placeholder {
-            color: #8998BB;
+            color: #94a3b8;
         }
 
         form input:focus {
-            border-color: #3978FF;
-            box-shadow: 0 0 0 3px rgba(57, 120, 255, 0.15);
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
         }
 
         /* Error messages */
         .errorlist {
-            color: #FF7777;
+            color: #dc2626;
             font-size: 12px;
             margin: 8px 0;
             padding-left: 18px;
@@ -150,7 +155,7 @@
             padding: 14px;
             border: none;
             border-radius: 9px;
-            background: linear-gradient(120deg, #3978FF, #963CFF);
+            background: #2563eb;
             color: white;
             font-family: inherit;
             font-size: 15px;
@@ -160,27 +165,27 @@
         }
 
         .login-btn:hover {
+            background: #1d4ed8;
             transform: translateY(-2px);
-            box-shadow: 0 7px 18px rgba(57, 120, 255, 0.3);
-            opacity: 0.95;
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.2);
         }
 
         /* Register link */
         .register-text {
             text-align: center;
             margin-top: 23px;
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 13px;
         }
 
         .register-text a {
-            color: #8FB0FF;
+            color: #2563eb;
             text-decoration: none;
             font-weight: 600;
         }
 
         .register-text a:hover {
-            color: #B28AFF;
+            color: #173b75;
             text-decoration: underline;
         }
 
@@ -188,9 +193,10 @@
         footer {
             text-align: center;
             padding: 20px;
-            color: #8998BB;
+            color: #64748b;
             font-size: 12px;
-            border-top: 1px solid #1E2C4B;
+            border-top: 1px solid #dbeafe;
+            background: #ffffff;
         }
 
         /* Responsive */

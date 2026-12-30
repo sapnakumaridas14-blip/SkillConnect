@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,44 +17,55 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #080D1C;
-            color: #ffffff;
+        html {
+            scroll-behavior: smooth;
         }
 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f8ff;
+            color: #1e293b;
+        }
+
+        /* Navigation */
+
         .navbar {
-            background: #101A35;
+            background: #ffffff;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.05);
+            border-bottom: 1px solid #dbeafe;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3978FF;
+            color: #2563eb;
         }
 
         .logo span {
-            color: #ffffff;
+            color: #173b75;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #BDC9E5;
+            color: #475569;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             margin-left: 22px;
             transition: 0.3s;
         }
 
         .nav-links a:hover {
-            color: #3978FF;
+            color: #2563eb;
         }
+
+        /* Main container */
 
         .container {
             max-width: 900px;
@@ -68,35 +80,42 @@
         .page-heading h1 {
             font-size: 27px;
             margin-bottom: 7px;
-            color: #ffffff;
+            color: #173b75;
+            font-weight: 800;
         }
 
         .page-heading p {
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 13px;
+            line-height: 1.8;
         }
 
+        /* Profile card */
+
         .profile-card {
-            background: #111D3A;
+            background: #ffffff;
             padding: 35px;
             border-radius: 18px;
-            border: 1px solid rgba(255,255,255,0.07);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.06);
         }
 
         .section-title {
             font-size: 18px;
             margin-bottom: 10px;
-            color: #ffffff;
+            color: #173b75;
+            font-weight: 700;
         }
 
         .section-description {
             font-size: 13px;
-            color: #AAB8D5;
+            color: #64748b;
             margin-bottom: 25px;
+            line-height: 1.8;
         }
 
         /* Django form fields */
+
         form p {
             margin-bottom: 20px;
         }
@@ -106,7 +125,7 @@
             font-size: 13px;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #BDC9E5;
+            color: #334155;
         }
 
         form input:not([type="file"]),
@@ -114,18 +133,19 @@
         form textarea {
             width: 100%;
             padding: 12px 14px;
-            border: 1px solid #293B68;
+            border: 1px solid #cbdcf5;
             border-radius: 9px;
             font-family: inherit;
             font-size: 13px;
             outline: none;
-            background: #17264B;
-            color: #ffffff;
+            background: #f8fbff;
+            color: #334155;
+            transition: 0.3s;
         }
 
         form select option {
-            background: #17264B;
-            color: #ffffff;
+            background: #ffffff;
+            color: #334155;
         }
 
         form textarea {
@@ -136,18 +156,30 @@
         form input:focus,
         form select:focus,
         form textarea:focus {
-            border-color: #3978FF;
-            box-shadow: 0 0 0 3px rgba(57,120,255,0.15);
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
         }
 
         form input::placeholder,
         form textarea::placeholder {
-            color: #8190B2;
+            color: #94a3b8;
         }
 
+        /* Error messages */
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 12px;
+            margin: 8px 0;
+            padding-left: 18px;
+        }
+
+        /* Resume section */
+
         .resume-section {
-            background: #17264B;
-            border: 1px dashed #3978FF;
+            background: #eff6ff;
+            border: 1px dashed #93c5fd;
             padding: 22px;
             border-radius: 12px;
             margin: 25px 0;
@@ -156,24 +188,25 @@
         .resume-section h3 {
             font-size: 15px;
             margin-bottom: 8px;
-            color: #ffffff;
+            color: #173b75;
         }
 
         .resume-section p {
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 12px;
             margin-bottom: 15px;
+            line-height: 1.8;
         }
 
         input[type="file"] {
             max-width: 100%;
             font-family: inherit;
             font-size: 12px;
-            color: #BDC9E5;
+            color: #475569;
         }
 
         input[type="file"]::file-selector-button {
-            background: #3978FF;
+            background: #2563eb;
             color: white;
             border: none;
             padding: 9px 15px;
@@ -182,10 +215,17 @@
             font-family: inherit;
             font-weight: 500;
             cursor: pointer;
+            transition: 0.3s;
         }
 
+        input[type="file"]::file-selector-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Save button */
+
         .save-btn {
-            background: linear-gradient(120deg, #3978FF, #963CFF);
+            background: #2563eb;
             color: white;
             border: none;
             padding: 13px 28px;
@@ -198,31 +238,34 @@
         }
 
         .save-btn:hover {
+            background: #1d4ed8;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(57,120,255,0.3);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
         }
 
+        /* Resume extraction result */
+
         .result-card {
-            background: #111D3A;
+            background: #ffffff;
             padding: 25px;
             border-radius: 15px;
             margin-top: 25px;
-            border: 1px solid rgba(255,255,255,0.07);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.06);
         }
 
         .result-card h2 {
             font-size: 18px;
             margin-bottom: 15px;
-            color: #ffffff;
+            color: #173b75;
         }
 
         .extracted-text {
-            background: #17264B;
+            background: #f8fbff;
             padding: 18px;
             border-radius: 10px;
-            border: 1px solid #293B68;
-            color: #BDC9E5;
+            border: 1px solid #dbeafe;
+            color: #475569;
             font-family: monospace;
             font-size: 12px;
             line-height: 1.7;
@@ -233,25 +276,41 @@
         }
 
         .no-text {
-            color: #FF8585;
+            color: #dc2626;
             font-size: 13px;
+            line-height: 1.8;
         }
+
+        /* Footer */
 
         .footer {
             text-align: center;
             padding: 25px;
-            color: #8190B2;
+            color: #64748b;
             font-size: 12px;
+            background: #ffffff;
+            border-top: 1px solid #dbeafe;
+            margin-top: 40px;
         }
 
+        /* Responsive design */
+
         @media (max-width: 600px) {
+
             .navbar {
                 flex-direction: column;
                 gap: 15px;
             }
 
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
             .nav-links a {
-                margin: 0 7px;
+                margin: 0 5px;
             }
 
             .profile-card {
@@ -261,6 +320,10 @@
             .page-heading h1 {
                 font-size: 23px;
             }
+
+            .save-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -268,39 +331,60 @@
 <body>
 
     <!-- Navigation -->
+
     <nav class="navbar">
-        <div class="logo">Skill<span>Connect.</span></div>
+
+        <div class="logo">
+            Skill<span>Connect.</span>
+        </div>
 
         <div class="nav-links">
             <a href="/dashboard/">Dashboard</a>
             <a href="/internships/">Internships</a>
             <a href="/logout/">Logout</a>
         </div>
+
     </nav>
+
+    <!-- Main content -->
 
     <div class="container">
 
         <!-- Page heading -->
+
         <div class="page-heading">
+
             <h1>My Student Profile 👤</h1>
-            <p>Manage your personal details, academic information, skills and resume.</p>
+
+            <p>
+                Manage your personal details, academic information,
+                skills and resume.
+            </p>
+
         </div>
 
         <!-- Profile form -->
+
         <div class="profile-card">
 
-            <h2 class="section-title">Personal & Academic Details</h2>
+            <h2 class="section-title">
+                Personal & Academic Details
+            </h2>
 
             <p class="section-description">
                 Fill in your details to receive better internship recommendations.
             </p>
 
             <form method="POST" enctype="multipart/form-data">
+
                 {% csrf_token %}
 
                 {{ form.as_p }}
 
+                <!-- Resume upload -->
+
                 <div class="resume-section">
+
                     <h3>📄 Upload Your Resume</h3>
 
                     <p>
@@ -314,6 +398,7 @@
                         id="resume"
                         accept=".pdf,.docx"
                     >
+
                 </div>
 
                 <button type="submit" class="save-btn">
@@ -325,6 +410,7 @@
         </div>
 
         <!-- Resume extraction result -->
+
         {% if resume_uploaded %}
 
         <div class="result-card">
@@ -349,6 +435,8 @@
         {% endif %}
 
     </div>
+
+    <!-- Footer -->
 
     <div class="footer">
         © 2026 SkillConnect. All rights reserved.

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,46 +16,56 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: #080D1C;
-            color: #ffffff;
+            background: #f4f8ff;
+            color: #1e293b;
         }
 
         /* Navigation */
+
         .navbar {
-            background: #101A35;
+            background: #ffffff;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #26365C;
+            border-bottom: 1px solid #dbeafe;
+            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3978FF;
+            color: #2563eb;
         }
 
         .logo span {
-            color: #ffffff;
+            color: #173b75;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #BDC9E5;
+            color: #475569;
             font-size: 13px;
             margin-left: 22px;
-            font-weight: 500;
+            font-weight: 600;
             transition: 0.3s;
         }
 
         .nav-links a:hover {
-            color: #6F9DFF;
+            color: #2563eb;
         }
 
         /* Main area */
+
         .container {
             max-width: 1150px;
             margin: 40px auto;
@@ -66,33 +77,37 @@
         }
 
         .heading h1 {
-            font-size: 28px;
+            font-size: 30px;
             margin-bottom: 8px;
-            color: #ffffff;
+            color: #173b75;
+            font-weight: 800;
         }
 
         .heading p {
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 14px;
+            line-height: 1.8;
         }
 
         .heading span {
-            color: #6F9DFF;
+            color: #2563eb;
         }
 
         /* Search and Filter Section */
+
         .filter-section {
-            background: #111D3A;
-            padding: 23px;
-            border-radius: 15px;
-            border: 1px solid #263B68;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #dbeafe;
             margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.05);
         }
 
         .filter-section h3 {
             font-size: 16px;
-            margin-bottom: 17px;
-            color: #ffffff;
+            margin-bottom: 18px;
+            color: #173b75;
         }
 
         .filter-form {
@@ -106,32 +121,33 @@
         .filter-form select {
             width: 100%;
             padding: 12px;
-            border: 1px solid #34466E;
+            border: 1px solid #cbdcf5;
             border-radius: 8px;
             outline: none;
             font-family: 'Poppins', sans-serif;
             font-size: 12px;
-            color: #ffffff;
-            background: #17264B;
+            color: #334155;
+            background: #f8fbff;
         }
 
         .filter-form input::placeholder {
-            color: #8998BB;
+            color: #94a3b8;
         }
 
         .filter-form input:focus,
         .filter-form select:focus {
-            border-color: #3978FF;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
         }
 
         .filter-form select option {
-            background: #17264B;
-            color: #ffffff;
+            background: #ffffff;
+            color: #334155;
         }
 
         .search-btn {
-            padding: 12px 19px;
-            background: linear-gradient(120deg, #3978FF, #963CFF);
+            padding: 12px 20px;
+            background: #2563eb;
             color: white;
             border: none;
             border-radius: 8px;
@@ -143,26 +159,33 @@
         }
 
         .search-btn:hover {
-            opacity: 0.85;
+            background: #1d4ed8;
             transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
         }
 
         .reset-link {
             display: inline-block;
-            margin-top: 14px;
-            color: #B28AFF;
+            margin-top: 15px;
+            color: #2563eb;
             text-decoration: none;
             font-size: 12px;
             font-weight: 600;
         }
 
+        .reset-link:hover {
+            text-decoration: underline;
+        }
+
         .result-count {
-            color: #9EACCC;
+            color: #64748b;
             font-size: 13px;
             margin-bottom: 18px;
+            font-weight: 500;
         }
 
         /* Internship cards */
+
         .internship-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -170,17 +193,18 @@
         }
 
         .internship-card {
-            background: #111D3A;
+            background: #ffffff;
             padding: 25px;
             border-radius: 16px;
-            border: 1px solid #263B68;
+            border: 1px solid #dbeafe;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.05);
             transition: 0.3s;
         }
 
         .internship-card:hover {
             transform: translateY(-5px);
-            border-color: #3978FF;
-            box-shadow: 0 10px 25px rgba(31, 86, 190, 0.18);
+            border-color: #93c5fd;
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
         }
 
         .card-top {
@@ -194,8 +218,8 @@
         .company-icon {
             width: 48px;
             height: 48px;
-            background: #1B326D;
-            color: #7FA8FF;
+            background: #eaf2ff;
+            color: #2563eb;
             border-radius: 12px;
             display: flex;
             justify-content: center;
@@ -205,49 +229,55 @@
         }
 
         .domain-badge {
-            background: #1B326D;
-            color: #8FB0FF;
-            padding: 6px 12px;
+            background: #eaf2ff;
+            color: #1d4ed8;
+            padding: 7px 13px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
+            border: 1px solid #dbeafe;
         }
 
         .internship-card h2 {
             font-size: 19px;
             margin-bottom: 5px;
-            color: #ffffff;
+            color: #173b75;
+            font-weight: 700;
         }
 
         .company-name {
-            color: #B28AFF;
+            color: #2563eb;
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 18px;
         }
 
+        /* Internship details */
+
         .details {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 15px;
-            padding: 17px 0;
-            border-top: 1px solid #293B62;
-            border-bottom: 1px solid #293B62;
+            padding: 18px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .detail-item small {
             display: block;
-            color: #8998BB;
+            color: #94a3b8;
             font-size: 11px;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .detail-item strong {
             font-size: 12px;
             font-weight: 600;
-            color: #E1E8FA;
+            color: #334155;
             overflow-wrap: anywhere;
         }
+
+        /* Required skills */
 
         .skills-section {
             margin-top: 18px;
@@ -257,53 +287,58 @@
         .description-section h3 {
             font-size: 13px;
             margin-bottom: 10px;
-            color: #ffffff;
+            color: #173b75;
         }
 
         .skills-text {
             display: inline-block;
-            background: #1A2A50;
-            color: #C2D0F0;
-            padding: 7px 11px;
-            border: 1px solid #304675;
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 8px 12px;
+            border: 1px solid #dbeafe;
             border-radius: 7px;
             font-size: 12px;
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-wrap: anywhere;
         }
+
+        /* Description */
 
         .description-section {
             margin-top: 18px;
         }
 
         .description-section p {
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 12px;
-            line-height: 1.8;
+            line-height: 1.9;
             overflow-wrap: anywhere;
         }
 
+        /* Eligibility */
+
         .eligibility {
             margin-top: 15px;
-            background: #17264B;
-            border: 1px solid #293F70;
-            padding: 12px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            padding: 13px;
             border-radius: 9px;
             font-size: 12px;
-            line-height: 1.7;
-            color: #C2D0F0;
+            line-height: 1.8;
+            color: #475569;
         }
 
         .eligibility strong {
-            color: #7FA8FF;
+            color: #1d4ed8;
         }
 
         /* Apply Now Button */
+
         .apply-btn {
             display: inline-block;
             margin-top: 18px;
             padding: 12px 24px;
-            background: linear-gradient(120deg, #3978FF, #963CFF);
+            background: #2563eb;
             color: white;
             text-decoration: none;
             border-radius: 9px;
@@ -313,23 +348,25 @@
         }
 
         .apply-btn:hover {
+            background: #1d4ed8;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(57, 120, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
         }
 
         .no-link {
             margin-top: 18px;
-            color: #8998BB;
+            color: #94a3b8;
             font-size: 12px;
         }
 
         /* Save Internship Button */
+
         .save-btn {
             display: inline-block;
             padding: 11px 20px;
-            background: #1B326D;
-            color: #8FB0FF;
-            border: 1px solid #344F8A;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
             border-radius: 9px;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
@@ -340,18 +377,20 @@
         }
 
         .save-btn:hover {
-            background: #3978FF;
+            background: #2563eb;
             color: white;
-            border-color: #3978FF;
+            border-color: #2563eb;
         }
 
         /* Empty state */
+
         .empty-state {
-            background: #111D3A;
+            background: #ffffff;
             text-align: center;
             padding: 55px 25px;
             border-radius: 16px;
-            border: 1px solid #263B68;
+            border: 1px solid #dbeafe;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.05);
         }
 
         .empty-icon {
@@ -362,19 +401,20 @@
         .empty-state h2 {
             font-size: 20px;
             margin-bottom: 8px;
-            color: #ffffff;
+            color: #173b75;
         }
 
         .empty-state p {
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 13px;
+            line-height: 1.8;
         }
 
         .back-btn {
             display: inline-block;
             margin-top: 25px;
             padding: 12px 22px;
-            background: linear-gradient(120deg, #3978FF, #963CFF);
+            background: #2563eb;
             color: white;
             text-decoration: none;
             border-radius: 9px;
@@ -384,19 +424,28 @@
         }
 
         .back-btn:hover {
-            opacity: 0.85;
+            background: #1d4ed8;
             transform: translateY(-2px);
         }
+
+        /* Footer */
 
         .footer {
             text-align: center;
             padding: 30px;
-            color: #8998BB;
+            color: #dbeafe;
             font-size: 12px;
-            border-top: 1px solid #1E2C4B;
+            line-height: 1.8;
+            background: #173b75;
+            margin-top: 50px;
+        }
+
+        .footer strong {
+            color: #ffffff;
         }
 
         /* Responsive design */
+
         @media (max-width: 900px) {
             .filter-form {
                 grid-template-columns: repeat(2, 1fr);
@@ -425,7 +474,7 @@
             }
 
             .heading h1 {
-                font-size: 23px;
+                font-size: 24px;
             }
 
             .internship-card {
@@ -435,6 +484,10 @@
             .filter-form {
                 grid-template-columns: 1fr;
             }
+
+            .details {
+                gap: 12px;
+            }
         }
     </style>
 </head>
@@ -442,6 +495,7 @@
 <body>
 
     <!-- Navigation -->
+
     <nav class="navbar">
 
         <div class="logo">
@@ -458,18 +512,22 @@
     </nav>
 
     <!-- Main content -->
+
     <div class="container">
 
         <div class="heading">
+
             <h1>Explore <span>Internships</span> 💼</h1>
 
             <p>
                 Discover internship opportunities and find the right
                 career path based on your skills and interests.
             </p>
+
         </div>
 
         <!-- Search and Filter Form -->
+
         <div class="filter-section">
 
             <h3>🔍 Find Your Internship</h3>
@@ -484,6 +542,7 @@
                 >
 
                 <select name="domain">
+
                     <option value="">All Domains</option>
 
                     {% for domain in domains %}
@@ -492,9 +551,11 @@
                             {{ domain }}
                         </option>
                     {% endfor %}
+
                 </select>
 
                 <select name="location">
+
                     <option value="">All Locations</option>
 
                     {% for location in locations %}
@@ -503,9 +564,11 @@
                             {{ location }}
                         </option>
                     {% endfor %}
+
                 </select>
 
                 <select name="work_mode">
+
                     <option value="">All Work Modes</option>
 
                     <option value="Remote"
@@ -522,6 +585,7 @@
                         {% if selected_work_mode == "Hybrid" %}selected{% endif %}>
                         Hybrid
                     </option>
+
                 </select>
 
                 <button type="submit" class="search-btn">
@@ -589,27 +653,34 @@
                         </div>
 
                         <div class="skills-section">
+
                             <h3>Required Skills</h3>
 
                             <span class="skills-text">
                                 {{ internship.required_skills }}
                             </span>
+
                         </div>
 
                         <div class="description-section">
+
                             <h3>About This Internship</h3>
 
                             <p>
                                 {{ internship.description }}
                             </p>
+
                         </div>
 
                         <div class="eligibility">
+
                             <strong>Eligibility:</strong>
                             {{ internship.eligibility }}
+
                         </div>
 
                         <!-- Apply Now Link -->
+
                         {% if internship.application_link %}
 
                             <a href="{{ internship.application_link }}"
@@ -628,6 +699,7 @@
                         {% endif %}
 
                         <!-- Save Internship Button -->
+
                         {% if user.is_authenticated %}
 
                             <form method="POST"
@@ -668,6 +740,8 @@
 
         {% else %}
 
+            <!-- Empty state -->
+
             <div class="empty-state">
 
                 <div class="empty-icon">🔍</div>
@@ -693,8 +767,16 @@
 
     </div>
 
+    <!-- Footer -->
+
     <footer class="footer">
-        © 2026 SkillConnect. All rights reserved.
+
+        © 2026 <strong>SkillConnect</strong>. All rights reserved.
+
+        <br>
+
+        Connecting Students with Opportunities.
+
     </footer>
 
 </body>

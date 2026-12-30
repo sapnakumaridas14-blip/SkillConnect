@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SkillConnect AI Assistant</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,42 +18,44 @@
         }
 
         body {
-            background: #080D1C;
+            background: #f4f8ff;
             min-height: 100vh;
             padding: 25px;
-            color: #ffffff;
+            color: #173b75;
         }
 
         .chat-container {
             max-width: 850px;
             height: 90vh;
             margin: auto;
-            background: #111D3A;
+            background: #ffffff;
             border-radius: 18px;
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 10px 35px rgba(37, 99, 235, 0.09);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
+        /* Header */
+
         .chat-header {
-            background: linear-gradient(120deg, #17264B, #1B326D);
+            background: linear-gradient(120deg, #173b75, #2563eb);
             color: white;
             padding: 22px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
         .chat-header h2 {
             font-size: 20px;
+            font-weight: 600;
         }
 
         .chat-header p {
             font-size: 12px;
-            color: #AAB8D5;
+            color: #dbeafe;
             margin-top: 4px;
         }
 
@@ -64,14 +68,16 @@
         }
 
         .back-link:hover {
-            color: #6FA0FF;
+            color: #bfdbfe;
         }
+
+        /* Chat messages */
 
         .chat-messages {
             flex: 1;
             padding: 25px;
             overflow-y: auto;
-            background: #0D1630;
+            background: #f4f8ff;
         }
 
         .message {
@@ -86,23 +92,26 @@
         }
 
         .bot-message {
-            background: #17264B;
-            color: #DCE5FA;
-            border: 1px solid rgba(111,160,255,0.15);
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #dbeafe;
             border-bottom-left-radius: 3px;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.04);
         }
 
         .user-message {
-            background: linear-gradient(120deg, #3978FF, #6550D9);
+            background: linear-gradient(120deg, #2563eb, #1d4ed8);
             color: white;
             margin-left: auto;
             border-bottom-right-radius: 3px;
         }
 
+        /* Input area */
+
         .chat-input-area {
             padding: 15px 18px;
-            background: #101A35;
-            border-top: 1px solid rgba(255,255,255,0.07);
+            background: #ffffff;
+            border-top: 1px solid #dbeafe;
             display: flex;
             gap: 10px;
         }
@@ -110,9 +119,9 @@
         .chat-input-area input {
             flex: 1;
             min-width: 0;
-            background: #17264B;
-            color: #ffffff;
-            border: 1px solid #2A3B65;
+            background: #f8fbff;
+            color: #173b75;
+            border: 1px solid #dbeafe;
             border-radius: 25px;
             padding: 13px 18px;
             outline: none;
@@ -120,16 +129,17 @@
         }
 
         .chat-input-area input::placeholder {
-            color: #8292B5;
+            color: #94a3b8;
         }
 
         .chat-input-area input:focus {
-            border-color: #3978FF;
-            box-shadow: 0 0 0 3px rgba(57,120,255,0.12);
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
         }
 
         .send-button {
-            background: linear-gradient(120deg, #3978FF, #963CFF);
+            background: linear-gradient(120deg, #2563eb, #1d4ed8);
             color: white;
             border: none;
             border-radius: 25px;
@@ -141,7 +151,7 @@
 
         .send-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(57,120,255,0.3);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.22);
         }
 
         .send-button:disabled {
@@ -149,10 +159,12 @@
             cursor: not-allowed;
         }
 
+        /* Voice controls */
+
         .voice-area {
             padding: 12px 18px;
-            background: #101A35;
-            border-top: 1px solid rgba(255,255,255,0.07);
+            background: #ffffff;
+            border-top: 1px solid #dbeafe;
             display: flex;
             gap: 10px;
             align-items: center;
@@ -171,43 +183,56 @@
         }
 
         .voice-area select {
-            background: #17264B;
-            color: #DCE5FA;
-            border: 1px solid #2A3B65;
+            background: #eaf2ff;
+            color: #173b75;
+            border: 1px solid #dbeafe;
             outline: none;
         }
 
         .voice-button {
-            background: #3978FF;
+            background: #2563eb;
             color: white;
             transition: 0.3s;
         }
 
         .voice-button:hover {
-            background: #2864E5;
+            background: #1d4ed8;
         }
 
         .stop-button {
-            background: rgba(214,69,69,0.15);
-            color: #FF9999;
-            border: 1px solid rgba(214,69,69,0.3) !important;
+            background: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3 !important;
         }
 
         .stop-button:hover {
-            background: #D64545;
+            background: #e11d48;
             color: white;
         }
 
         .voice-status {
-            color: #AAB8D5;
+            color: #64748b;
             font-size: 11px;
             width: 100%;
         }
 
         .typing {
-            color: #8FAEFF;
+            color: #2563eb;
             font-style: italic;
         }
+
+        /* Scrollbar */
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #bfdbfe;
+            border-radius: 10px;
+        }
+
+        /* Responsive */
 
         @media(max-width: 600px) {
             body {
@@ -254,25 +279,28 @@
             <h2>🤖 SkillConnect AI</h2>
             <p>Online | Your Career Assistant</p>
         </div>
-        <a href="/dashboard/" class="back-link">← Dashboard</a>
+
+        <a href="/dashboard/" class="back-link">
+            ← Dashboard
+        </a>
     </div>
 
     <div class="chat-messages" id="chatMessages">
-        <div class="message bot-message">
-            Hello {{ user.username }}! 👋
+        <div class="message bot-message">Hello {{ user.username }}! 👋
 
-            Welcome to SkillConnect AI Assistant!
+Welcome to SkillConnect AI Assistant!
 
-            I can help you with:
-            • Internship recommendations
-            • Resume improvement
-            • Skill development
-            • Career guidance
-            • Interview preparation
+I can help you with:
+• Internship recommendations
+• Resume improvement
+• Skill development
+• Career guidance
+• Interview preparation
 
-            How can I help you today?
-        </div>
+How can I help you today?</div>
     </div>
+
+    <!-- Voice controls -->
 
     <div class="voice-area">
 
@@ -306,9 +334,13 @@
         <div class="voice-status" id="voiceStatus">
             Select a language and press Speak.
         </div>
+
     </div>
 
+    <!-- Message input -->
+
     <div class="chat-input-area">
+
         <input
             type="text"
             id="userInput"
@@ -319,11 +351,13 @@
         <button class="send-button" id="sendButton" onclick="sendMessage()">
             Send
         </button>
+
     </div>
 
 </div>
 
 <script>
+
     const input = document.getElementById("userInput");
     const chatMessages = document.getElementById("chatMessages");
     const sendButton = document.getElementById("sendButton");
@@ -340,17 +374,21 @@
     let isListening = false;
 
     function addMessage(message, className) {
+
         const div = document.createElement("div");
+
         div.className = "message " + className;
         div.textContent = message;
 
         chatMessages.appendChild(div);
+
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
         return div;
     }
 
     async function sendMessage() {
+
         const message = input.value.trim();
 
         if (!message || sendButton.disabled) return;
@@ -361,26 +399,36 @@
         sendButton.disabled = true;
 
         const typing = addMessage(
-            "SkillConnect AI is thinking...", "bot-message typing"
+            "SkillConnect AI is thinking...",
+            "bot-message typing"
         );
 
         try {
+
             const formData = new FormData();
+
             formData.append("message", message);
 
             const response = await fetch("{% url 'chatbot_api' %}", {
                 method: "POST",
+
                 headers: {
                     "X-CSRFToken": getCookie("csrftoken")
                 },
+
                 body: formData
             });
+
+            if (!response.ok) {
+                throw new Error("Server error: " + response.status);
+            }
 
             const data = await response.json();
 
             typing.remove();
 
             const reply = data.reply || "Something went wrong.";
+
             addMessage(reply, "bot-message");
 
             if (data.success) {
@@ -388,30 +436,40 @@
             }
 
         } catch (error) {
+
             typing.remove();
+
             addMessage(
                 "Unable to connect to the AI assistant. Please try again.",
                 "bot-message"
             );
-        }
 
-        sendButton.disabled = false;
-        input.focus();
+        } finally {
+
+            sendButton.disabled = false;
+            input.focus();
+
+        }
     }
 
     function getCookie(name) {
+
         let cookieValue = null;
 
         if (document.cookie && document.cookie !== "") {
+
             const cookies = document.cookie.split(";");
 
             for (let cookie of cookies) {
+
                 cookie = cookie.trim();
 
                 if (cookie.startsWith(name + "=")) {
+
                     cookieValue = decodeURIComponent(
                         cookie.substring(name.length + 1)
                     );
+
                     break;
                 }
             }
@@ -420,15 +478,20 @@
         return cookieValue;
     }
 
+    /* Voice input */
+
     function startListening() {
 
         if (!SpeechRecognition) {
+
             voiceStatus.textContent =
                 "Voice recognition is not supported. Try Chrome or Edge.";
+
             return;
         }
 
         if (isListening) {
+
             recognition.stop();
             return;
         }
@@ -440,67 +503,93 @@
         recognition.interimResults = false;
 
         recognition.onstart = function() {
+
             isListening = true;
+
             speakButton.textContent = "🎤 Listening...";
-            voiceStatus.textContent = "Listening... Please speak now.";
+
+            voiceStatus.textContent =
+                "Listening... Please speak now.";
         };
 
         recognition.onresult = function(event) {
+
             const spokenText = event.results[0][0].transcript;
 
             input.value = spokenText;
-            voiceStatus.textContent = "Your voice was converted to text.";
+
+            voiceStatus.textContent =
+                "Your voice was converted to text.";
 
             sendMessage();
         };
 
         recognition.onerror = function(event) {
-            voiceStatus.textContent = "Voice error: " + event.error;
+
+            voiceStatus.textContent =
+                "Voice error: " + event.error;
         };
 
         recognition.onend = function() {
+
             isListening = false;
+
             speakButton.textContent = "🎤 Speak";
         };
 
         recognition.start();
     }
 
+    /* Read AI reply */
+
     function readLastReply() {
 
         if (!lastBotReply) {
-            voiceStatus.textContent = "There is no AI reply to read yet.";
+
+            voiceStatus.textContent =
+                "There is no AI reply to read yet.";
+
             return;
         }
 
         if (!("speechSynthesis" in window)) {
-            voiceStatus.textContent = "Voice playback is not supported.";
+
+            voiceStatus.textContent =
+                "Voice playback is not supported.";
+
             return;
         }
 
         speechSynthesis.cancel();
 
         const speech = new SpeechSynthesisUtterance(lastBotReply);
+
         speech.lang = languageSelect.value;
         speech.rate = 0.95;
         speech.pitch = 1;
 
         speech.onstart = function() {
+
             voiceStatus.textContent = "Reading AI reply...";
         };
 
         speech.onend = function() {
+
             voiceStatus.textContent = "Finished reading.";
         };
 
         speech.onerror = function() {
+
             voiceStatus.textContent = "Unable to play voice.";
         };
 
         speechSynthesis.speak(speech);
     }
 
+    /* Stop voice */
+
     function stopSpeaking() {
+
         if ("speechSynthesis" in window) {
             speechSynthesis.cancel();
         }
@@ -512,11 +601,16 @@
         voiceStatus.textContent = "Voice stopped.";
     }
 
+    /* Enter key to send */
+
     input.addEventListener("keydown", function(event) {
+
         if (event.key === "Enter") {
             sendMessage();
         }
+
     });
+
 </script>
 
 </body>
