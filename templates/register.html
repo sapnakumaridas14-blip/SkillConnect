@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register |SkillConnect</title>
+    <title>Register | SkillConnect</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -18,33 +18,44 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+            background: #080D1C;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            color: #ffffff;
         }
 
         nav {
-            background: white;
+            background: #101A35;
             padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #2563eb;
+            color: #3978FF;
             text-decoration: none;
         }
 
+        .logo span {
+            color: #ffffff;
+        }
+
         .home-link {
-            color: #2563eb;
+            color: #BDC9E5;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            color: #3978FF;
         }
 
         .main-container {
@@ -58,16 +69,18 @@
         .register-box {
             width: 100%;
             max-width: 460px;
-            background: white;
+            background: #111D3A;
             padding: 42px;
             border-radius: 20px;
-            box-shadow: 0 15px 45px rgba(37,99,235,0.10);
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
         }
 
         .register-icon {
             width: 65px;
             height: 65px;
-            background: #dbeafe;
+            background: #17264B;
+            border: 1px solid #293B68;
             border-radius: 18px;
             display: flex;
             justify-content: center;
@@ -78,21 +91,21 @@
 
         h1 {
             text-align: center;
-            color: #172554;
+            color: #ffffff;
             font-size: 27px;
             margin-bottom: 8px;
         }
 
         .subtitle {
             text-align: center;
-            color: #64748b;
+            color: #AAB8D5;
             font-size: 13px;
             margin-bottom: 28px;
         }
 
         form p {
             margin-bottom: 17px;
-            color: #334155;
+            color: #BDC9E5;
             font-size: 13px;
             font-weight: 600;
         }
@@ -102,28 +115,35 @@
             width: 100%;
             padding: 13px 15px;
             margin-top: 8px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #293B68;
             border-radius: 9px;
             outline: none;
             font-family: inherit;
             font-size: 14px;
+            background: #17264B;
+            color: #ffffff;
+            transition: 0.3s;
+        }
+
+        form input::placeholder {
+            color: #8190B2;
         }
 
         form input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+            border-color: #3978FF;
+            box-shadow: 0 0 0 3px rgba(57,120,255,0.15);
         }
 
         .helptext {
             display: block;
-            color: #64748b;
+            color: #AAB8D5;
             font-size: 11px;
             font-weight: 400;
             margin-top: 6px;
         }
 
         .errorlist {
-            color: #dc2626;
+            color: #FF8585;
             font-size: 12px;
             margin: 8px 0;
             padding-left: 18px;
@@ -134,7 +154,7 @@
             padding: 14px;
             border: none;
             border-radius: 9px;
-            background: #2563eb;
+            background: linear-gradient(120deg, #3978FF, #963CFF);
             color: white;
             font-family: inherit;
             font-size: 15px;
@@ -144,27 +164,31 @@
         }
 
         .register-btn:hover {
-            background: #1d4ed8;
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(57,120,255,0.3);
         }
 
         .login-text {
             text-align: center;
             margin-top: 23px;
-            color: #64748b;
+            color: #AAB8D5;
             font-size: 13px;
         }
 
         .login-text a {
-            color: #2563eb;
+            color: #6FA0FF;
             text-decoration: none;
             font-weight: 600;
+        }
+
+        .login-text a:hover {
+            color: #B28AFF;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            color: #64748b;
+            color: #8190B2;
             font-size: 12px;
         }
 
@@ -176,6 +200,10 @@
             h1 {
                 font-size: 23px;
             }
+
+            nav {
+                padding: 18px 5%;
+            }
         }
     </style>
 </head>
@@ -183,7 +211,7 @@
 <body>
 
     <nav>
-        <a href="/" class="logo">SkillConnect</a>
+        <a href="/" class="logo">Skill<span>Connect.</span></a>
         <a href="/" class="home-link">← Back to Home</a>
     </nav>
 
@@ -196,7 +224,7 @@
             <h1>Create Your Account</h1>
 
             <p class="subtitle">
-                Join Campus+ and discover your career opportunities.
+                Join SkillConnect and discover your career opportunities.
             </p>
 
             <form method="POST" action="/register/">

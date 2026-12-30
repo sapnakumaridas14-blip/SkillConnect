@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,8 +16,8 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f5f7ff;
-            color: #202b46;
+            background: #080D1C;
+            color: #ffffff;
         }
 
         .layout {
@@ -29,25 +28,25 @@
         /* Sidebar */
         .sidebar {
             width: 250px;
-            background: #ffffff;
+            background: #101A35;
             padding: 30px 20px;
-            border-right: 1px solid #e9ecf5;
+            border-right: 1px solid #26365C;
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3158d5;
+            color: #3978FF;
             margin-bottom: 45px;
         }
 
         .logo span {
-            color: #202b46;
+            color: #ffffff;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #9ba4b8;
+            color: #8998BB;
             font-weight: 600;
             letter-spacing: 1px;
             margin: 20px 10px 15px;
@@ -56,7 +55,7 @@
         .menu a {
             display: block;
             text-decoration: none;
-            color: #66718a;
+            color: #BDC9E5;
             padding: 13px 14px;
             margin-bottom: 8px;
             border-radius: 10px;
@@ -66,13 +65,13 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #edf1ff;
-            color: #3158d5;
+            background: #1B326D;
+            color: #ffffff;
         }
 
         .logout {
             margin-top: 35px;
-            color: #e05252 !important;
+            color: #FF7777 !important;
         }
 
         /* Main content */
@@ -93,30 +92,34 @@
         .topbar h1 {
             font-size: 25px;
             font-weight: 700;
+            color: #ffffff;
         }
 
         .topbar p {
-            color: #8791a7;
+            color: #9EACCC;
             font-size: 13px;
             margin-top: 5px;
         }
 
         .user-badge {
-            background: #ffffff;
+            background: #17264B;
             padding: 11px 18px;
             border-radius: 12px;
-            color: #3158d5;
+            color: #7FA8FF;
             font-weight: 600;
             font-size: 14px;
+            border: 1px solid #293F70;
         }
 
         /* Welcome banner */
         .welcome {
-            background: linear-gradient(120deg, #3158d5, #7957d5);
+            background: linear-gradient(120deg, #14285D, #263F89, #6335A5);
             color: white;
             padding: 35px;
             border-radius: 18px;
             margin-bottom: 30px;
+            border: 1px solid #344C91;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .welcome h2 {
@@ -126,13 +129,14 @@
 
         .welcome p {
             font-size: 14px;
-            opacity: 0.9;
+            color: #E0E8FF;
             line-height: 1.7;
         }
 
         .section-heading {
             font-size: 19px;
             margin-bottom: 18px;
+            color: #ffffff;
         }
 
         /* Dashboard cards */
@@ -144,16 +148,17 @@
         }
 
         .card {
-            background: white;
+            background: #111D3A;
             padding: 25px;
             border-radius: 15px;
-            border: 1px solid #edf0f7;
+            border: 1px solid #263B68;
             transition: 0.3s;
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(40, 60, 120, 0.08);
+            border-color: #3978FF;
+            box-shadow: 0 10px 25px rgba(31, 86, 190, 0.18);
         }
 
         .card-icon {
@@ -162,7 +167,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #edf1ff;
+            background: #1B326D;
             border-radius: 12px;
             font-size: 22px;
             margin-bottom: 18px;
@@ -171,29 +176,32 @@
         .card h3 {
             font-size: 16px;
             margin-bottom: 8px;
+            color: #ffffff;
         }
 
         .card p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 13px;
             line-height: 1.6;
             margin-bottom: 18px;
         }
 
         .card a {
-            color: #3158d5;
+            color: #6F9DFF;
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
         }
 
         .card a:hover {
+            color: #B28AFF;
             text-decoration: underline;
         }
 
+        /* Bottom note */
         .bottom-note {
-            background: #ffffff;
-            border: 1px solid #edf0f7;
+            background: #111D3A;
+            border: 1px solid #263B68;
             padding: 22px;
             border-radius: 15px;
         }
@@ -201,10 +209,11 @@
         .bottom-note h3 {
             font-size: 16px;
             margin-bottom: 8px;
+            color: #ffffff;
         }
 
         .bottom-note p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 13px;
             line-height: 1.7;
         }
@@ -217,14 +226,14 @@
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3158d5, #7957d5);
+            background: linear-gradient(135deg, #3978FF, #963CFF);
             color: white;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 27px;
             text-decoration: none;
-            box-shadow: 0 5px 18px rgba(49, 88, 213, 0.35);
+            box-shadow: 0 5px 18px rgba(57, 120, 255, 0.4);
             cursor: pointer;
             z-index: 9999;
             transition: 0.3s ease;
@@ -232,9 +241,10 @@
 
         .chatbot-button:hover {
             transform: scale(1.1);
-            box-shadow: 0 8px 22px rgba(49, 88, 213, 0.45);
+            box-shadow: 0 8px 22px rgba(150, 60, 255, 0.45);
         }
 
+        /* Responsive design */
         @media (max-width: 800px) {
             .layout {
                 flex-direction: column;

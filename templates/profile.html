@@ -18,39 +18,41 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f5f7ff;
-            color: #202b46;
+            background: #080D1C;
+            color: #ffffff;
         }
 
         .navbar {
-            background: white;
+            background: #101A35;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3158d5;
+            color: #3978FF;
         }
 
         .logo span {
-            color: #202b46;
+            color: #ffffff;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #66718a;
+            color: #BDC9E5;
             font-size: 13px;
             font-weight: 500;
             margin-left: 22px;
+            transition: 0.3s;
         }
 
         .nav-links a:hover {
-            color: #3158d5;
+            color: #3978FF;
         }
 
         .container {
@@ -66,28 +68,31 @@
         .page-heading h1 {
             font-size: 27px;
             margin-bottom: 7px;
+            color: #ffffff;
         }
 
         .page-heading p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 13px;
         }
 
         .profile-card {
-            background: white;
+            background: #111D3A;
             padding: 35px;
             border-radius: 18px;
-            box-shadow: 0 5px 25px rgba(40,60,120,0.05);
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
         }
 
         .section-title {
             font-size: 18px;
             margin-bottom: 10px;
+            color: #ffffff;
         }
 
         .section-description {
             font-size: 13px;
-            color: #8993a8;
+            color: #AAB8D5;
             margin-bottom: 25px;
         }
 
@@ -101,7 +106,7 @@
             font-size: 13px;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #35415b;
+            color: #BDC9E5;
         }
 
         form input:not([type="file"]),
@@ -109,13 +114,18 @@
         form textarea {
             width: 100%;
             padding: 12px 14px;
-            border: 1px solid #dfe4f0;
+            border: 1px solid #293B68;
             border-radius: 9px;
             font-family: inherit;
             font-size: 13px;
             outline: none;
-            background: #ffffff;
-            color: #35415b;
+            background: #17264B;
+            color: #ffffff;
+        }
+
+        form select option {
+            background: #17264B;
+            color: #ffffff;
         }
 
         form textarea {
@@ -126,13 +136,18 @@
         form input:focus,
         form select:focus,
         form textarea:focus {
-            border-color: #3158d5;
-            box-shadow: 0 0 0 3px rgba(49,88,213,0.09);
+            border-color: #3978FF;
+            box-shadow: 0 0 0 3px rgba(57,120,255,0.15);
+        }
+
+        form input::placeholder,
+        form textarea::placeholder {
+            color: #8190B2;
         }
 
         .resume-section {
-            background: #f7f8ff;
-            border: 1px dashed #aab8e8;
+            background: #17264B;
+            border: 1px dashed #3978FF;
             padding: 22px;
             border-radius: 12px;
             margin: 25px 0;
@@ -141,10 +156,11 @@
         .resume-section h3 {
             font-size: 15px;
             margin-bottom: 8px;
+            color: #ffffff;
         }
 
         .resume-section p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 12px;
             margin-bottom: 15px;
         }
@@ -153,10 +169,23 @@
             max-width: 100%;
             font-family: inherit;
             font-size: 12px;
+            color: #BDC9E5;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #3978FF;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            margin-right: 12px;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
         }
 
         .save-btn {
-            background: linear-gradient(120deg, #3158d5, #7957d5);
+            background: linear-gradient(120deg, #3978FF, #963CFF);
             color: white;
             border: none;
             padding: 13px 28px;
@@ -170,27 +199,30 @@
 
         .save-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(49,88,213,0.2);
+            box-shadow: 0 6px 20px rgba(57,120,255,0.3);
         }
 
         .result-card {
-            background: white;
+            background: #111D3A;
             padding: 25px;
             border-radius: 15px;
             margin-top: 25px;
-            box-shadow: 0 5px 25px rgba(40,60,120,0.05);
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
         }
 
         .result-card h2 {
             font-size: 18px;
             margin-bottom: 15px;
+            color: #ffffff;
         }
 
         .extracted-text {
-            background: #f7f8fc;
+            background: #17264B;
             padding: 18px;
             border-radius: 10px;
-            border: 1px solid #e9ecf5;
+            border: 1px solid #293B68;
+            color: #BDC9E5;
             font-family: monospace;
             font-size: 12px;
             line-height: 1.7;
@@ -201,14 +233,14 @@
         }
 
         .no-text {
-            color: #d05a5a;
+            color: #FF8585;
             font-size: 13px;
         }
 
         .footer {
             text-align: center;
             padding: 25px;
-            color: #9ba4b8;
+            color: #8190B2;
             font-size: 12px;
         }
 
@@ -324,4 +356,3 @@
 
 </body>
 </html>
-```

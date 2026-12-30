@@ -19,38 +19,40 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f5f7ff;
-            color: #202b46;
+            background: #080D1C;
+            color: #ffffff;
         }
 
         .navbar {
-            background: white;
+            background: #101A35;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3158d5;
+            color: #3978FF;
         }
 
         .logo span {
-            color: #202b46;
+            color: #ffffff;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #66718a;
+            color: #BDC9E5;
             font-size: 13px;
             margin-left: 20px;
+            transition: 0.3s;
         }
 
         .nav-links a:hover {
-            color: #3158d5;
+            color: #3978FF;
         }
 
         .container {
@@ -66,20 +68,27 @@
         .heading h1 {
             font-size: 27px;
             margin-bottom: 8px;
+            color: #ffffff;
         }
 
         .heading p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 13px;
         }
 
         .internship-card {
-            background: white;
-            border: 1px solid #edf0f7;
+            background: #111D3A;
+            border: 1px solid rgba(255,255,255,0.07);
             border-radius: 15px;
             padding: 25px;
             margin-bottom: 22px;
-            box-shadow: 0 4px 18px rgba(40,60,120,0.04);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.22);
+            transition: 0.3s;
+        }
+
+        .internship-card:hover {
+            border-color: rgba(57,120,255,0.4);
+            transform: translateY(-2px);
         }
 
         .card-header {
@@ -93,17 +102,19 @@
         .internship-card h2 {
             font-size: 19px;
             margin-bottom: 5px;
+            color: #ffffff;
         }
 
         .company {
-            color: #7957d5;
+            color: #B28AFF;
             font-size: 14px;
             font-weight: 600;
         }
 
         .match-badge {
-            background: #edf1ff;
-            color: #3158d5;
+            background: rgba(57,120,255,0.15);
+            color: #6FA0FF;
+            border: 1px solid rgba(57,120,255,0.3);
             padding: 8px 13px;
             border-radius: 9px;
             font-size: 13px;
@@ -113,7 +124,7 @@
 
         .progress-bg {
             height: 9px;
-            background: #edf0f7;
+            background: #26365C;
             border-radius: 10px;
             overflow: hidden;
             margin: 15px 0 22px;
@@ -121,7 +132,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #3158d5, #7957d5);
+            background: linear-gradient(90deg, #3978FF, #963CFF);
             border-radius: 10px;
         }
 
@@ -132,11 +143,13 @@
         .skills-section h3 {
             font-size: 14px;
             margin-bottom: 10px;
+            color: #ffffff;
         }
 
         .skill-list {
-            color: #66718a;
-            background: #f7f8ff;
+            color: #BDC9E5;
+            background: #17264B;
+            border: 1px solid #293B68;
             padding: 12px;
             border-radius: 9px;
             font-size: 13px;
@@ -145,8 +158,9 @@
         }
 
         .missing {
-            color: #cf5555;
-            background: #fff5f5;
+            color: #FF9999;
+            background: rgba(207,85,85,0.10);
+            border: 1px solid rgba(207,85,85,0.25);
         }
 
         /* Learning suggestions */
@@ -154,15 +168,15 @@
         .learning-section {
             margin: 20px 0;
             padding: 18px;
-            background: #f3f8ff;
-            border: 1px solid #e2ecff;
+            background: #17264B;
+            border: 1px solid #293B68;
             border-radius: 11px;
         }
 
         .learning-section h3 {
             font-size: 15px;
             margin-bottom: 12px;
-            color: #3158d5;
+            color: #6FA0FF;
         }
 
         .learning-item {
@@ -171,7 +185,7 @@
             align-items: center;
             gap: 12px;
             padding: 12px 0;
-            border-bottom: 1px solid #e3eaf5;
+            border-bottom: 1px solid #293B68;
         }
 
         .learning-item:last-child {
@@ -181,28 +195,32 @@
         .learning-item p {
             font-size: 13px;
             font-weight: 600;
+            color: #BDC9E5;
         }
 
         .learning-item a {
             text-decoration: none;
-            color: #3158d5;
-            background: white;
+            color: #ffffff;
+            background: #1B326D;
+            border: 1px solid #3978FF;
             padding: 8px 12px;
             border-radius: 7px;
             font-size: 11px;
             font-weight: 600;
             white-space: nowrap;
+            transition: 0.3s;
         }
 
         .learning-item a:hover {
-            background: #3158d5;
+            background: #3978FF;
             color: white;
         }
 
         .no-learning {
-            color: #269b69;
+            color: #75D9AE;
             font-size: 13px;
-            background: #effaf4;
+            background: rgba(38,155,105,0.12);
+            border: 1px solid rgba(38,155,105,0.25);
             padding: 13px;
             border-radius: 9px;
         }
@@ -211,27 +229,29 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
-            border-top: 1px solid #edf0f7;
+            border-top: 1px solid #293B68;
             padding-top: 18px;
             margin-top: 18px;
         }
 
         .details p {
             font-size: 12px;
-            color: #66718a;
+            color: #AAB8D5;
             line-height: 1.7;
+            overflow-wrap: anywhere;
         }
 
         .details strong {
-            color: #202b46;
+            color: #ffffff;
         }
 
         .message-box {
-            background: white;
+            background: #111D3A;
+            border: 1px solid rgba(255,255,255,0.07);
             padding: 30px;
             border-radius: 14px;
             text-align: center;
-            color: #66718a;
+            color: #BDC9E5;
             font-size: 14px;
         }
 
@@ -239,18 +259,28 @@
             display: inline-block;
             margin-top: 15px;
             padding: 12px 22px;
-            background: linear-gradient(120deg, #3158d5, #7957d5);
+            background: linear-gradient(120deg, #3978FF, #963CFF);
             color: white;
             text-decoration: none;
             border-radius: 9px;
             font-size: 13px;
             font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(57,120,255,0.3);
         }
 
         @media (max-width: 600px) {
             .navbar {
                 flex-direction: column;
                 gap: 12px;
+            }
+
+            .nav-links a {
+                margin: 0 7px;
             }
 
             .card-header {
@@ -264,6 +294,14 @@
             .learning-item {
                 align-items: flex-start;
                 flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .internship-card {
+                padding: 20px;
             }
         }
     </style>

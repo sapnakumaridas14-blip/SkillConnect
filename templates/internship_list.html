@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,40 +17,41 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f5f7ff;
-            color: #202b46;
+            background: #080D1C;
+            color: #ffffff;
         }
 
         /* Navigation */
         .navbar {
-            background: white;
+            background: #101A35;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border-bottom: 1px solid #26365C;
         }
 
         .logo {
             font-size: 23px;
             font-weight: 800;
-            color: #3158d5;
+            color: #3978FF;
         }
 
         .logo span {
-            color: #202b46;
+            color: #ffffff;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #66718a;
+            color: #BDC9E5;
             font-size: 13px;
             margin-left: 22px;
             font-weight: 500;
+            transition: 0.3s;
         }
 
         .nav-links a:hover {
-            color: #3158d5;
+            color: #6F9DFF;
         }
 
         /* Main area */
@@ -69,29 +68,31 @@
         .heading h1 {
             font-size: 28px;
             margin-bottom: 8px;
+            color: #ffffff;
         }
 
         .heading p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 14px;
         }
 
         .heading span {
-            color: #3158d5;
+            color: #6F9DFF;
         }
 
         /* Search and Filter Section */
         .filter-section {
-            background: white;
+            background: #111D3A;
             padding: 23px;
             border-radius: 15px;
-            border: 1px solid #edf0f7;
+            border: 1px solid #263B68;
             margin-bottom: 30px;
         }
 
         .filter-section h3 {
             font-size: 16px;
             margin-bottom: 17px;
+            color: #ffffff;
         }
 
         .filter-form {
@@ -105,23 +106,32 @@
         .filter-form select {
             width: 100%;
             padding: 12px;
-            border: 1px solid #dfe4f0;
+            border: 1px solid #34466E;
             border-radius: 8px;
             outline: none;
             font-family: 'Poppins', sans-serif;
             font-size: 12px;
-            color: #5b6680;
-            background: white;
+            color: #ffffff;
+            background: #17264B;
+        }
+
+        .filter-form input::placeholder {
+            color: #8998BB;
         }
 
         .filter-form input:focus,
         .filter-form select:focus {
-            border-color: #3158d5;
+            border-color: #3978FF;
+        }
+
+        .filter-form select option {
+            background: #17264B;
+            color: #ffffff;
         }
 
         .search-btn {
             padding: 12px 19px;
-            background: linear-gradient(120deg, #3158d5, #7957d5);
+            background: linear-gradient(120deg, #3978FF, #963CFF);
             color: white;
             border: none;
             border-radius: 8px;
@@ -129,23 +139,25 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .search-btn:hover {
-            opacity: 0.9;
+            opacity: 0.85;
+            transform: translateY(-2px);
         }
 
         .reset-link {
             display: inline-block;
             margin-top: 14px;
-            color: #7957d5;
+            color: #B28AFF;
             text-decoration: none;
             font-size: 12px;
             font-weight: 600;
         }
 
         .result-count {
-            color: #8993a8;
+            color: #9EACCC;
             font-size: 13px;
             margin-bottom: 18px;
         }
@@ -158,16 +170,17 @@
         }
 
         .internship-card {
-            background: white;
+            background: #111D3A;
             padding: 25px;
             border-radius: 16px;
-            border: 1px solid #edf0f7;
+            border: 1px solid #263B68;
             transition: 0.3s;
         }
 
         .internship-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(40,60,120,0.08);
+            border-color: #3978FF;
+            box-shadow: 0 10px 25px rgba(31, 86, 190, 0.18);
         }
 
         .card-top {
@@ -181,8 +194,8 @@
         .company-icon {
             width: 48px;
             height: 48px;
-            background: #edf1ff;
-            color: #3158d5;
+            background: #1B326D;
+            color: #7FA8FF;
             border-radius: 12px;
             display: flex;
             justify-content: center;
@@ -192,8 +205,8 @@
         }
 
         .domain-badge {
-            background: #edf1ff;
-            color: #3158d5;
+            background: #1B326D;
+            color: #8FB0FF;
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 11px;
@@ -203,10 +216,11 @@
         .internship-card h2 {
             font-size: 19px;
             margin-bottom: 5px;
+            color: #ffffff;
         }
 
         .company-name {
-            color: #7957d5;
+            color: #B28AFF;
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 18px;
@@ -217,13 +231,13 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 15px;
             padding: 17px 0;
-            border-top: 1px solid #edf0f7;
-            border-bottom: 1px solid #edf0f7;
+            border-top: 1px solid #293B62;
+            border-bottom: 1px solid #293B62;
         }
 
         .detail-item small {
             display: block;
-            color: #8993a8;
+            color: #8998BB;
             font-size: 11px;
             margin-bottom: 4px;
         }
@@ -231,6 +245,7 @@
         .detail-item strong {
             font-size: 12px;
             font-weight: 600;
+            color: #E1E8FA;
             overflow-wrap: anywhere;
         }
 
@@ -242,13 +257,15 @@
         .description-section h3 {
             font-size: 13px;
             margin-bottom: 10px;
+            color: #ffffff;
         }
 
         .skills-text {
             display: inline-block;
-            background: #f3f5fb;
-            color: #5b6680;
+            background: #1A2A50;
+            color: #C2D0F0;
             padding: 7px 11px;
+            border: 1px solid #304675;
             border-radius: 7px;
             font-size: 12px;
             line-height: 1.6;
@@ -260,7 +277,7 @@
         }
 
         .description-section p {
-            color: #7c879e;
+            color: #AAB8D5;
             font-size: 12px;
             line-height: 1.8;
             overflow-wrap: anywhere;
@@ -268,15 +285,17 @@
 
         .eligibility {
             margin-top: 15px;
-            background: #f7f8ff;
+            background: #17264B;
+            border: 1px solid #293F70;
             padding: 12px;
             border-radius: 9px;
             font-size: 12px;
             line-height: 1.7;
+            color: #C2D0F0;
         }
 
         .eligibility strong {
-            color: #3158d5;
+            color: #7FA8FF;
         }
 
         /* Apply Now Button */
@@ -284,7 +303,7 @@
             display: inline-block;
             margin-top: 18px;
             padding: 12px 24px;
-            background: linear-gradient(120deg, #3158d5, #7957d5);
+            background: linear-gradient(120deg, #3978FF, #963CFF);
             color: white;
             text-decoration: none;
             border-radius: 9px;
@@ -295,12 +314,12 @@
 
         .apply-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(49, 88, 213, 0.2);
+            box-shadow: 0 5px 15px rgba(57, 120, 255, 0.3);
         }
 
         .no-link {
             margin-top: 18px;
-            color: #999;
+            color: #8998BB;
             font-size: 12px;
         }
 
@@ -308,9 +327,9 @@
         .save-btn {
             display: inline-block;
             padding: 11px 20px;
-            background: #edf1ff;
-            color: #3158d5;
-            border: 1px solid #dce4ff;
+            background: #1B326D;
+            color: #8FB0FF;
+            border: 1px solid #344F8A;
             border-radius: 9px;
             font-family: 'Poppins', sans-serif;
             font-size: 13px;
@@ -321,17 +340,18 @@
         }
 
         .save-btn:hover {
-            background: #3158d5;
+            background: #3978FF;
             color: white;
+            border-color: #3978FF;
         }
 
         /* Empty state */
         .empty-state {
-            background: white;
+            background: #111D3A;
             text-align: center;
             padding: 55px 25px;
             border-radius: 16px;
-            border: 1px solid #edf0f7;
+            border: 1px solid #263B68;
         }
 
         .empty-icon {
@@ -342,10 +362,11 @@
         .empty-state h2 {
             font-size: 20px;
             margin-bottom: 8px;
+            color: #ffffff;
         }
 
         .empty-state p {
-            color: #8993a8;
+            color: #AAB8D5;
             font-size: 13px;
         }
 
@@ -353,21 +374,29 @@
             display: inline-block;
             margin-top: 25px;
             padding: 12px 22px;
-            background: linear-gradient(120deg, #3158d5, #7957d5);
+            background: linear-gradient(120deg, #3978FF, #963CFF);
             color: white;
             text-decoration: none;
             border-radius: 9px;
             font-size: 13px;
             font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
         }
 
         .footer {
             text-align: center;
             padding: 30px;
-            color: #9ba4b8;
+            color: #8998BB;
             font-size: 12px;
+            border-top: 1px solid #1E2C4B;
         }
 
+        /* Responsive design */
         @media (max-width: 900px) {
             .filter-form {
                 grid-template-columns: repeat(2, 1fr);
@@ -384,8 +413,15 @@
                 gap: 12px;
             }
 
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
             .nav-links a {
-                margin: 0 8px;
+                margin: 0;
             }
 
             .heading h1 {
@@ -662,5 +698,4 @@
     </footer>
 
 </body>
-
 </html>
