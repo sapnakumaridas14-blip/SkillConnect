@@ -1,4 +1,5 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,23 +17,57 @@
             box-sizing: border-box;
         }
 
+        html {
+            min-height: 100%;
+            background: #071b3d;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f4f8ff;
+            background: transparent;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             color: #173b75;
+            position: relative;
+            isolation: isolate;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+
+        #background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 1;
+            filter: brightness(.85) saturate(1.2);
+            pointer-events: none;
+        }
+
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(7, 27, 61, .15);
+            pointer-events: none;
         }
 
         nav {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .84);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 3px 15px rgba(23, 59, 117, 0.06);
-            border-bottom: 1px solid #dbeafe;
+            box-shadow: 0 3px 20px rgba(7, 27, 61, .12);
+            border-bottom: 1px solid rgba(219, 234, 254, .7);
+            position: relative;
+            z-index: 10;
         }
 
         .logo {
@@ -64,16 +99,26 @@
             justify-content: center;
             align-items: center;
             padding: 45px 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .register-box {
             width: 100%;
             max-width: 460px;
-            background: #ffffff;
+            background: rgba(255, 255, 255, .91);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 42px;
             border-radius: 20px;
-            border: 1px solid #dbeafe;
-            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(255, 255, 255, .7);
+            box-shadow: 0 15px 45px rgba(7, 27, 61, .20);
+            transition: .3s;
+        }
+
+        .register-box:hover {
+            box-shadow: 0 20px 55px rgba(7, 27, 61, .25);
+            transform: translateY(-3px);
         }
 
         .register-icon {
@@ -87,6 +132,7 @@
             align-items: center;
             font-size: 30px;
             margin: 0 auto 20px;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, .10);
         }
 
         h1 {
@@ -166,7 +212,7 @@
 
         .register-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
         }
 
         .login-text {
@@ -189,8 +235,14 @@
         footer {
             text-align: center;
             padding: 20px;
-            color: #64748b;
+            color: #e2e8f0;
             font-size: 12px;
+            background: rgba(7, 27, 61, .88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            position: relative;
+            z-index: 1;
         }
 
         @media (max-width: 500px) {
@@ -206,10 +258,36 @@
                 padding: 18px 5%;
             }
         }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            #background-video {
+                display: none;
+            }
+
+            body {
+                background: #071b3d;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <!-- Video Background -->
+
+    <video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="{% static 'videos/skillconnect-background.mp4' %}" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
 
     <nav>
         <a href="/" class="logo">Skill<span>Connect.</span></a>

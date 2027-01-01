@@ -1,4 +1,5 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,21 +17,58 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #f4f8ff;
-            color: #173b75;
-            min-height: 100vh;
+        html {
+            min-height: 100%;
+            background: #071b3d;
         }
 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: transparent;
+            color: #173b75;
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+
+        #background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 1;
+            filter: brightness(.85) saturate(1.2);
+            pointer-events: none;
+        }
+
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(7, 27, 61, .15);
+            pointer-events: none;
+        }
+
+        /* Navigation */
+
         nav {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .84);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 3px 15px rgba(23, 59, 117, 0.06);
-            border-bottom: 1px solid #dbeafe;
+            box-shadow: 0 3px 20px rgba(7, 27, 61, .12);
+            border-bottom: 1px solid rgba(219, 234, 254, .7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
@@ -46,7 +84,7 @@
 
         .nav-links a {
             text-decoration: none;
-            color: #64748b;
+            color: #475569;
             margin-left: 22px;
             font-size: 13px;
             font-weight: 500;
@@ -57,10 +95,14 @@
             color: #2563eb;
         }
 
+        /* Main container */
+
         .container {
             width: 86%;
             max-width: 1200px;
             margin: 45px auto;
+            position: relative;
+            z-index: 1;
         }
 
         .heading {
@@ -69,14 +111,18 @@
 
         .heading h1 {
             font-size: 30px;
-            color: #173b75;
+            color: #ffffff;
             margin-bottom: 8px;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, .35);
         }
 
         .heading p {
-            color: #64748b;
+            color: #f1f5f9;
             font-size: 14px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
         }
+
+        /* Internship grid */
 
         .internship-grid {
             display: grid;
@@ -84,19 +130,23 @@
             gap: 25px;
         }
 
+        /* Internship card */
+
         .internship-card {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .91);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.06);
-            border: 1px solid #dbeafe;
+            box-shadow: 0 12px 40px rgba(7, 27, 61, .18);
+            border: 1px solid rgba(255, 255, 255, .7);
             transition: 0.3s;
         }
 
         .internship-card:hover {
             transform: translateY(-5px);
             border-color: #93c5fd;
-            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.11);
+            box-shadow: 0 16px 42px rgba(7, 27, 61, .24);
         }
 
         .internship-card h2 {
@@ -129,6 +179,8 @@
             line-height: 1.7;
             color: #64748b;
         }
+
+        /* Buttons */
 
         .buttons {
             display: flex;
@@ -174,13 +226,17 @@
             border-color: #e11d48;
         }
 
+        /* Empty saved internships */
+
         .empty-box {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 55px 20px;
             border-radius: 15px;
             text-align: center;
-            border: 1px solid #dbeafe;
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(255, 255, 255, .7);
+            box-shadow: 0 12px 40px rgba(7, 27, 61, .18);
         }
 
         .empty-box h2 {
@@ -211,6 +267,8 @@
             box-shadow: 0 5px 15px rgba(37, 99, 235, 0.22);
         }
 
+        /* Responsive design */
+
         @media(max-width: 650px) {
             nav {
                 flex-direction: column;
@@ -237,10 +295,36 @@
                 font-size: 24px;
             }
         }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            #background-video {
+                display: none;
+            }
+
+            body {
+                background: #071b3d;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+<!-- Video Background -->
+
+<video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="{% static 'videos/skillconnect-background.mp4' %}" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
 
 <nav>
     <a href="/" class="logo">Skill<span>Connect.</span></a>

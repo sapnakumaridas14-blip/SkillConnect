@@ -1,4 +1,4 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,24 +19,54 @@
 
         html {
             scroll-behavior: smooth;
+            min-height: 100%;
+            background: #071b3d;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f4f8ff;
+            background: transparent;
             color: #1e293b;
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+
+        #background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 1;
+            filter: brightness(.85) saturate(1.2);
+            pointer-events: none;
+        }
+
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(7, 27, 61, .15);
+            pointer-events: none;
         }
 
         /* Navigation */
 
         .navbar {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .84);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.05);
-            border-bottom: 1px solid #dbeafe;
+            box-shadow: 0 3px 20px rgba(7, 27, 61, .12);
+            border-bottom: 1px solid rgba(219, 234, 254, .7);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -71,6 +101,8 @@
             max-width: 900px;
             margin: 40px auto;
             padding: 0 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .page-heading {
@@ -80,24 +112,28 @@
         .page-heading h1 {
             font-size: 27px;
             margin-bottom: 7px;
-            color: #173b75;
+            color: #ffffff;
             font-weight: 800;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, .35);
         }
 
         .page-heading p {
-            color: #64748b;
+            color: #f1f5f9;
             font-size: 13px;
             line-height: 1.8;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
         }
 
         /* Profile card */
 
         .profile-card {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .91);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 35px;
             border-radius: 18px;
-            border: 1px solid #dbeafe;
-            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(255, 255, 255, .7);
+            box-shadow: 0 12px 40px rgba(7, 27, 61, .18);
         }
 
         .section-title {
@@ -178,7 +214,7 @@
         /* Resume section */
 
         .resume-section {
-            background: #eff6ff;
+            background: rgba(239, 246, 255, .85);
             border: 1px dashed #93c5fd;
             padding: 22px;
             border-radius: 12px;
@@ -240,18 +276,20 @@
         .save-btn:hover {
             background: #1d4ed8;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
         }
 
         /* Resume extraction result */
 
         .result-card {
-            background: #ffffff;
+            background: rgba(255, 255, 255, .91);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 25px;
             border-radius: 15px;
             margin-top: 25px;
-            border: 1px solid #dbeafe;
-            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(255, 255, 255, .7);
+            box-shadow: 0 12px 40px rgba(7, 27, 61, .18);
         }
 
         .result-card h2 {
@@ -286,11 +324,15 @@
         .footer {
             text-align: center;
             padding: 25px;
-            color: #64748b;
+            color: #e2e8f0;
             font-size: 12px;
-            background: #ffffff;
-            border-top: 1px solid #dbeafe;
+            background: rgba(7, 27, 61, .88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, .12);
             margin-top: 40px;
+            position: relative;
+            z-index: 1;
         }
 
         /* Responsive design */
@@ -325,10 +367,40 @@
                 width: 100%;
             }
         }
+
+        /* Accessibility: respect reduced-motion preference */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            #background-video {
+                display: none;
+            }
+
+            body {
+                background: #071b3d;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <!-- Video Background -->
+
+    <video id="background-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="{% static 'videos/skillconnect-background.mp4' %}" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
 
     <!-- Navigation -->
 
